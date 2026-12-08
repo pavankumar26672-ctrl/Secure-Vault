@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-deep-navy text-soft-white font-sans;
+  }
+
+  /* Global Keyboard Accessibility Focus Rings */
+  *:focus-visible {
+    outline: 2px solid #00D9DB !important;
+    outline-offset: 2px !important;
+    border-radius: 6px;
+  }
+}
+
+@layer utilities {
+  /* Smooth Card Lift & Glow Utilities */
+  .card-hover {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 217, 219, 0.18);
+  }
+}
+
+/* Accessibility: Respect prefers-reduced-motion across full application */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
